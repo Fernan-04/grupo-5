@@ -1,9 +1,13 @@
 # Python
 backend/.venv/
+backend/.venv-linux/
 __pycache__/
 *.pyc
 backend/*.db
 .env
+
+# Imágenes generadas por el script/agente
+generated/
 
 # Node
 frontend/node_modules/
