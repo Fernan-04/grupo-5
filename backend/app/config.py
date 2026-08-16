@@ -19,6 +19,12 @@ class Settings(BaseSettings):
     stability_api_key: str = ""
     openai_api_key: str = ""
 
+    # Google Gemini (Google AI Studio). If set, the app uses Gemini for both
+    # style analysis and image generation instead of the mocks.
+    google_api_key: str = ""
+    gemini_text_model: str = "gemini-2.5-flash"
+    gemini_image_model: str = "gemini-2.5-flash-image"
+
 
 @lru_cache
 def get_settings() -> Settings:

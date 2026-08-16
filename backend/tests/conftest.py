@@ -5,8 +5,11 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 from sqlalchemy.pool import StaticPool
 
 from app.db import Base, get_session
+from app.deps import get_image_generator, get_style_analyzer
 from app.main import app
+from app.services.image_generator import MockImageGenerator
 from app.services.presets import seed_default_presets
+from app.services.style_analyzer import MockStyleAnalyzer
 
 # Shared in-memory SQLite (StaticPool keeps a single connection alive so every
 # session sees the same database).
@@ -44,6 +47,9 @@ async def client(session_factory):
             yield s
 
     app.dependency_overrides[get_session] = override_get_session
+    # Always use the deterministic mocks in API tests, regardless of env keys.
+    app.dependency_overrides[get_style_analyzer] = lambda: MockStyleAnalyzer()
+    app.dependency_overrides[get_image_generator] = lambda: MockImageGenerator()
     async with session_factory() as s:
         await seed_default_presets(s)
 

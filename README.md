@@ -5,10 +5,10 @@ imagen de referencia, el sistema **analiza su estilo**, y **genera** nuevas imá
 aplicando ese estilo y un preset. Construido con TDD como un *walking skeleton* de punta
 a punta.
 
-> **IA simulada**: los servicios de análisis y generación usan mocks deterministas detrás
-> de una interfaz. No requiere claves ni costo. Pasar a **Stability AI / OpenAI** reales =
-> rellenar las claves en `.env` e implementar una clase detrás de la interfaz existente
-> (sin tocar los routers). Ver `docs/ideas/suite-visual-profesional-plan.md`.
+> **IA simulada por defecto**: los servicios de análisis y generación usan mocks
+> deterministas detrás de una interfaz. No requiere claves ni costo. Para usar IA **real**
+> basta con poner una clave de **Google Gemini** en `.env` — la app cambia sola de los mocks
+> a Gemini (ver más abajo). Ver también `docs/ideas/suite-visual-profesional-plan.md`.
 
 ## Stack
 
@@ -78,12 +78,33 @@ alembic revision --autogenerate -m "cambio"   # nueva migración tras editar mod
 ```
 Los tests usan `create_all` (SQLite en memoria), independientes de las migraciones.
 
-## Pasar a IA real (siguiente iteración)
+## Pasar a IA real con Google Gemini
 
-1. Pon `STABILITY_API_KEY` / `OPENAI_API_KEY` en `backend/.env`.
-2. Implementa `StabilityImageGenerator` / `OpenAIStyleAnalyzer` con la misma firma que
-   los `Protocol` en `app/services/`.
-3. Cámbialos en `app/deps.py`. Los routers y tests no cambian.
+Un solo proveedor cubre **análisis de estilo** (vision) y **generación de imágenes**.
+
+1. Consigue una API key gratuita en **Google AI Studio** → https://aistudio.google.com
+2. Instala el extra de IA y pon la clave en `backend/.env`:
+   ```bash
+   cd backend && pip install -e ".[ai]"     # instala google-genai
+   ```
+   ```ini
+   # backend/.env
+   GOOGLE_API_KEY=tu-clave
+   GEMINI_TEXT_MODEL=gemini-2.5-flash
+   GEMINI_IMAGE_MODEL=gemini-2.5-flash-image
+   ```
+3. Reinicia el backend. **Eso es todo**: `app/deps.py` detecta la clave y usa
+   `GeminiStyleAnalyzer` + `GeminiImageGenerator` (en `app/services/gemini.py`)
+   automáticamente. Sin clave, sigue con los mocks. Los routers y los tests no cambian.
+
+> La generación devuelve la imagen como `data:` URI (se ve directo en la galería). Para
+> producción, cambia `GeminiImageGenerator` por un uploader a R2/S3 que devuelva una URL
+> pública — misma interfaz. Verifica los nombres de modelo/cuota si Google los actualiza.
+
+### Otros proveedores
+Stability AI u OpenAI también encajan: implementa una clase con la misma firma que los
+`Protocol` de `app/services/` y selecciónala en `app/deps.py`. **No son necesarios si usas
+Gemini.**
 
 ## Fuera de alcance de este esqueleto
 

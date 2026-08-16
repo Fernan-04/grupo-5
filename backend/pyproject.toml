@@ -25,6 +25,11 @@ dev = [
     "ruff>=0.5",
     "mypy>=1.10",
 ]
+# Real AI providers (Google Gemini via Google AI Studio). Optional: the app
+# runs with the mocks when this is not installed.
+ai = [
+    "google-genai>=0.8",
+]
 
 [build-system]
 requires = ["setuptools>=68"]
