@@ -1,0 +1,113 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #0f1115;
+  color: #e6e6e6;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: #171a21;
+  padding: 1.5rem 1rem;
+  border-right: 1px solid #262a33;
+}
+
+.sidebar .logo {
+  font-size: 1.2rem;
+  margin: 0 0 1.5rem;
+}
+
+.sidebar nav ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sidebar .hint {
+  margin-top: 2rem;
+  font-size: 0.75rem;
+  color: #8a8f99;
+}
+
+.work {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 900px;
+}
+
+.work h2 {
+  font-size: 1rem;
+  color: #9aa4b2;
+  margin-bottom: 0.5rem;
+}
+
+button {
+  background: #4f7cff;
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+button:disabled {
+  background: #3a3f4b;
+  cursor: not-allowed;
+}
+
+select,
+textarea,
+input {
+  display: block;
+  margin-top: 0.4rem;
+  background: #1d212a;
+  color: #e6e6e6;
+  border: 1px solid #2c313c;
+  border-radius: 6px;
+  padding: 0.5rem;
+  width: 100%;
+}
+
+.palette {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.swatch {
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 8px;
+  display: block;
+}
+
+.muted {
+  color: #8a8f99;
+}

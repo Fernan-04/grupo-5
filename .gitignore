@@ -1,0 +1,31 @@
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+backend/*.db
+.env
+
+# Node
+frontend/node_modules/
+frontend/.next/
+frontend/playwright-report/
+frontend/test-results/
+
+# Caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Clon de terceros (repo Openbase con su propia historia git) — no forma parte del proyecto
+openbase/
+
+# Artefactos de prueba generados por el agente Openbase
+hello.html
+bienvenido.html
+
+# Setuptools
+backend/*.egg-info/
